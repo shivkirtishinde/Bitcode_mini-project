@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+</head>
+<body>
+
+Roll No: <input type="text" id="txtRoll"><br><br>
+Name: <input type="text" id="txtName"><br><br>
+Marks: <input type="text" id="txtMarks"><br><br>
+
+<input type="button" value="Insert" onclick="addRow()">
+
+<br><br>
+
+<table border="1" id="tbl">
+    <tr>
+        <th>Roll No</th>
+        <th>Name</th>
+        <th>Marks</th>
+    </tr>
+</table>
+
+<script>
+function addRow() {
+    var roll = document.getElementById("txtRoll").value;
+    var name = document.getElementById("txtName").value;
+    var marks = document.getElementById("txtMarks").value;
+
+    var table = document.getElementById("tbl");
+    var row = table.insertRow();
+
+    var c1 = row.insertCell(0);
+    var c2 = row.insertCell(1);
+    var c3 = row.insertCell(2);
+
+    c1.innerHTML = roll;
+    c2.innerHTML = name;
+    c3.innerHTML = marks;
+
+    // clear inputs
+    document.getElementById("txtRoll").value = "";
+    document.getElementById("txtName").value = "";
+    document.getElementById("txtMarks").value = "";
+}
+</script>
+
+</body>
+</html>
